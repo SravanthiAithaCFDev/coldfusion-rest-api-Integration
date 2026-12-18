@@ -1,260 +1,172 @@
-# ColdFusion REST API Integration Portfolio
+# ColdFusion REST API Integration
 
-## Overview
+## About This Repository
 
-This repository showcases practical REST API integration techniques
-using Adobe ColdFusion (CFML).
+I created this repository to share practical examples
+of REST API integration using Adobe ColdFusion.
 
-The projects demonstrate how ColdFusion applications communicate
-with REST APIs, exchange JSON data, process HTTP responses,
-handle errors, and integrate external services into
-business applications.
+Throughout my career, I've worked with enterprise
+ColdFusion applications involving database interactions,
+business logic, and integration with other systems.
 
-The demonstrations use fictional insurance claims scenarios,
-drawing on my professional experience developing and supporting
-enterprise applications in the insurance domain.
+I wanted to use this portfolio to demonstrate how
+ColdFusion applications can communicate with REST APIs,
+exchange data, handle responses, and manage errors.
 
-Each project focuses on a specific HTTP method and includes
-independently developed sample code, technical documentation,
-and testing scenarios.
+Rather than combining everything into one application,
+I've organized the examples by HTTP method so that
+each implementation can be explored separately.
 
-## Project Objectives
+The projects use fictional insurance claims scenarios,
+inspired by my professional experience working
+with insurance applications.
 
-- Demonstrate REST API integration using Adobe ColdFusion.
-- Implement HTTP operations using `cfhttp` and `cfhttpparam`.
-- Process JSON request and response data.
-- Develop reusable ColdFusion Components (CFCs).
-- Implement input validation and exception handling.
-- Handle HTTP response codes appropriately.
-- Document API integration and troubleshooting workflows.
-- Validate application functionality on Adobe ColdFusion 2023.
+## What I'm Demonstrating
 
-## Portfolio Projects
+The main areas I want to demonstrate include:
+
+- Consuming REST APIs using ColdFusion
+- Sending HTTP requests using cfhttp
+- Passing parameters and headers using cfhttpparam
+- Processing JSON responses
+- Using reusable ColdFusion Components (CFCs)
+- Handling HTTP errors and exceptions
+- Validating input and response data
+- Separating API integration logic from presentation
+- Testing successful and unsuccessful API requests
+
+## Projects
 
 ### 01. REST API Integration - GET
 
-**Status:** Implemented and Locally Tested
+**Status: Implemented and Locally Tested**
 
-**Technologies:** Adobe ColdFusion 2023, CFML, CFC,
-REST API, HTTP GET, JSON, HTML, CSS
+[View GET Integration Project](01-rest-api-get/README.md)
 
-#### Project Overview
+I started with GET because retrieving information
+from APIs is a common integration requirement.
 
-Demonstrates how a ColdFusion application
-consumes a REST-style API to retrieve fictional
-insurance claim information.
+For this example, I developed a small insurance
+claims lookup application.
 
-The application accepts a claim identifier,
-sends an HTTP GET request to a locally hosted
-mock API, processes the JSON response,
-and displays the retrieved claim details.
+The application accepts a fictional claim ID,
+sends an HTTP GET request to a locally hosted API,
+processes the JSON response, and displays the results.
 
-#### Technical Features
+The implementation demonstrates:
 
-- HTTP GET requests using `cfhttp`
-- Request parameters using `cfhttpparam`
-- JSON response validation and deserialization
-- Input validation
+- HTTP GET requests
+- Request parameters and headers
+- JSON deserialization
 - HTTP status code handling
-- API exception handling
-- Reusable API integration component
-- Separation of presentation and integration logic
-- Local mock API for independent testing
+- Input validation
+- Exception handling
+- Reusable CFC-based integration logic
 
-#### Validation
+During development, I also identified a variable
+naming conflict involving ColdFusion's built-in
+Client scope.
 
-The application was successfully deployed and tested
-on a local Adobe ColdFusion 2023 server.
+I corrected the component instance variable name
+and successfully retested the application.
 
-A component variable naming conflict was identified
-during development and corrected by using an
-explicitly scoped variable.
+The updated sample worked as expected on my
+local Adobe ColdFusion 2023 server.
 
-The updated application executed successfully
-and behaved as expected during local testing.
-
-Individual test execution results are documented
-separately as they are verified.
-
-**[View GET Integration Project](01-rest-api-get/)**
+Detailed implementation notes and test scenarios
+are available in the project folder.
 
 ---
 
 ### 02. REST API Integration - POST
 
-**Status:** Planned
+**Status: Planned**
 
-#### Planned Implementation
+The next example will demonstrate submitting
+information to an API using HTTP POST.
 
-Demonstrates submitting JSON data from a ColdFusion
-application to a REST API using HTTP POST.
+I plan to cover:
 
-#### Planned Technical Features
+- Creating JSON request payloads
+- Sending request bodies
+- Handling response codes
+- Validating submitted information
+- Processing success and error responses
 
-- HTTP POST requests
-- JSON request payload creation
-- Request headers and content types
-- Server-side input validation
-- API response processing
-- HTTP error handling
-- Reusable ColdFusion Components
+The demonstration will use fictional insurance
+claim registration.
 
 ---
 
 ### 03. REST API Integration - PUT
 
-**Status:** Planned
+**Status: Planned**
 
-#### Planned Implementation
+This example will focus on updating
+an existing resource through an API.
 
-Demonstrates updating an existing fictional
-insurance claim record using HTTP PUT.
+The planned implementation includes:
 
-#### Planned Technical Features
-
-- HTTP PUT requests
-- JSON request and response handling
-- Updating existing resource data
+- Sending HTTP PUT requests
+- Updating fictional claim information
+- JSON request processing
 - Input validation
-- Resource-not-found handling
-- API exception handling
+- Handling unsuccessful responses
 
 ---
 
 ### 04. REST API Integration - DELETE
 
-**Status:** Planned
+**Status: Planned**
 
-#### Planned Implementation
+This example will demonstrate deleting
+a fictional resource through an API.
 
-Demonstrates deleting a fictional insurance
-claim record through a REST API.
+The planned implementation includes:
 
-#### Planned Technical Features
+- Sending HTTP DELETE requests
+- Identifying the resource to delete
+- Processing HTTP response codes
+- Handling missing resources
+- Error handling and validation
 
-- HTTP DELETE requests
-- Resource identification
-- HTTP status code validation
-- Resource-not-found handling
-- Error response processing
-- Safe demonstration using fictional data
+All deletion examples will use fictional data.
 
 ---
 
-## Planned Repository Structure
+## Repository Structure
 
 ```text
 coldfusion-rest-api-integration/
-|
-|-- README.md
-|
-|-- 01-rest-api-get/
-|   |-- README.md
-|   |-- Application.cfc
-|   |-- config.cfm
-|   |-- index.cfm
-|   |-- components/
-|   |-- mock-api/
-|   |-- assets/
-|   |-- docs/
-|   |-- tests/
-|
-|-- 02-rest-api-post/
-|
-|-- 03-rest-api-put/
-|
-|-- 04-rest-api-delete/
+│
+├── README.md
+│
+├── 01-rest-api-get/
+│   ├── README.md
+│   ├── Application.cfc
+│   ├── config.cfm
+│   ├── index.cfm
+│   ├── components/
+│   ├── mock-api/
+│   ├── assets/
+│   ├── docs/
+│   └── tests/
+│
+├── 02-rest-api-post/   (Planned)
+│
+├── 03-rest-api-put/    (Planned)
+│
+└── 04-rest-api-delete/ (Planned)
 ```
 
-The POST, PUT, and DELETE project folders will be
-added as their implementations are developed.
+The additional project folders will be created
+as each implementation is developed.
 
-## Technologies and Tools
+## Technologies Used
 
-| Category | Technology |
-|---|---|
-| Application Server | Adobe ColdFusion 2023 |
-| Programming Language | CFML |
-| Application Components | ColdFusion Components (CFCs) |
-| API Communication | REST-style HTTP APIs |
-| HTTP Client | cfhttp, cfhttpparam |
-| Data Format | JSON |
-| Frontend | HTML, CSS |
-| Development Tools | Visual Studio Code |
-| Version Control | Git, GitHub |
-| Testing | Manual Functional Testing |
-
-## Technical Skills Demonstrated
-
-- REST API Consumption
-- HTTP Request and Response Processing
-- JSON Serialization and Deserialization
-- ColdFusion Component Development
-- Application-Level Error Handling
-- Input Validation
-- API Troubleshooting
-- Separation of Business Logic
-- Reusable CFML Code Development
-- Application Testing and Documentation
-
-## Testing and Validation
-
-Each implemented project is intended to include:
-
-1. Test environment details
-2. Functional test scenarios
-3. Expected application behavior
-4. Actual test execution results
-5. Error-handling scenarios
-6. Validation conclusions
-
-The GET integration demonstration has been
-deployed and tested locally on Adobe ColdFusion 2023.
-
-Additional scenarios and HTTP methods will be
-documented as they are implemented and validated.
-
-## About Me
-
-**Sravanthi Aitha**
-
-Adobe Certified ColdFusion Developer  
-Professional Scrum Master (PSM I)  
-14+ Years of IT Experience
-
-I specialize in developing, maintaining,
-troubleshooting, and modernizing enterprise
-ColdFusion applications.
-
-My technical experience includes:
-
-- Adobe ColdFusion / CFML
-- ColdFusion Components (CFCs)
-- REST API Integration
-- SQL Server and Oracle
-- HTML, CSS, and JavaScript
-- Enterprise Application Modernization
-- Production Support and Troubleshooting
-- Application Testing and Validation
-
-## Related Portfolio
-
-**ColdFusion Application Modernization**
-
-A separate portfolio repository demonstrating:
-
-1. Enterprise ColdFusion Application Migration
-2. Legacy Flash Navigation Modernization
-
-Repository: `coldfusion-application-modernization`
-
-## Disclaimer
-
-All applications, claim records, API responses,
-and related examples in this repository are
-independently developed for portfolio and
-educational purposes.
-
-The demonstrations use fictional data and do not
-contain proprietary employer source code,
-confidential business information, or production data.
+| Technology | Purpose |
+|------------|---------|
+| Adobe ColdFusion | Application development |
+| CFML | Backend implementation |
+| ColdFusion Components | Reusable integration logic |
+| cfhttp / cfhttpparam | 
